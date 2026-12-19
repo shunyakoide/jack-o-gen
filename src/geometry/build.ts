@@ -4,7 +4,8 @@ import type { Params } from '../model/params';
 import { buildBody, DRAFT_RES, EXPORT_RES, FRONT_THETA, ledHole as ledDiameter, offsetInward, PREVIEW_RES, type Body, type BodyInfo } from './body';
 import { boxOf } from './layout';
 import { runChecks, type CheckItem, type CheckLevel } from './checks';
-import { FACE_REF_DIAMETER, layoutFace, subdivide, type FaceCheck } from './face/layout';
+import { FACE_REF_DIAMETER, LID } from './constants';
+import { layoutFace, subdivide, type FaceCheck } from './face/layout';
 import type { Pt } from './face/presets';
 import { Scope, type CrossSection, type Manifold, type Wasm } from './manifold';
 import { buildStem, FIT, stemPin, stemSeatRadius } from './stem';
@@ -235,16 +236,7 @@ function addPeg(c: Ctx, p: Params, body: Body, stemM: Manifold, result: Manifold
   return { result: withPin, peg, stem };
 }
 
-export const LID = {
-  /** 切れ目の星形の山の半径（赤道の平均半径 rEq に対する比） */
-  size: 0.55,
-  /** 谷の半径／山の半径（ギザギザの深さ） */
-  notch: 0.8,
-  /** 蓋と器の 45° の面どうしのすき間（面に垂直な距離） */
-  gap: 0.2,
-  /** LED ティーライト（Ø38 mm 前後）が通る口の径 */
-  teaLight: 40,
-};
+export { LID } from './constants';
 
 export const lidStarRadius = (info: BodyInfo) => LID.size * info.rEq;
 

@@ -4,7 +4,7 @@ import type { Params, SelKey } from '../model/params';
 import { AREA_TOL, type FaceCheck } from './face/layout';
 import { ledHole } from './body';
 import { FIT } from './stem';
-import { LID } from './build';
+import { LID } from './constants';
 
 export type CheckLevel = 'red' | 'yellow' | 'green';
 
