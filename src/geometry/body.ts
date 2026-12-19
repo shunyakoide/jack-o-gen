@@ -2,7 +2,7 @@
 // 座標系：mm、z が上（造形方向）、正面は −y 方向（θ = −π/2）。
 
 import { TOP_SHARE, type Params } from '../model/params';
-import { FACE_REF_DIAMETER } from './face/layout';
+import { FACE_REF_DIAMETER } from './constants';
 import { hashSigned, sphereNoise } from './rng';
 
 export const FRONT_THETA = -Math.PI / 2;

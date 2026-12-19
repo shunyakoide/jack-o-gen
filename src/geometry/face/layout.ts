@@ -13,12 +13,12 @@ import {
   type SelKey,
 } from '../../model/params';
 import { buildBody, DRAFT_RES } from '../body';
+import { FACE_REF_DIAMETER } from '../constants';
 import type { CrossSection, Scope, Wasm } from '../manifold';
 import { drawnPolygons } from './draw';
 import { findPreset, type Pt } from './presets';
 
-/** 顔パラメータは直径 120mm 基準の mm。実寸へはこの比で拡大縮小する */
-export const FACE_REF_DIAMETER = 120;
+export { FACE_REF_DIAMETER } from '../constants';
 
 /**
  * 顔パーツが平らな底面を削らないよう、各パーツの y を下限で止める（エディタと URL 読み込みで共通）。
